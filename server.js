@@ -111,7 +111,6 @@ db.run(`
 `);
 // Add columns if upgrading existing DB
 try { db.run(`ALTER TABLE orders ADD COLUMN payment_method TEXT DEFAULT 'online'`); } catch(e) {}
-persist();
 
 // ── Seed products (Prices updated to Indian Rupees INR) ───────
 const seedCount = get('SELECT COUNT(*) as c FROM products').c;
