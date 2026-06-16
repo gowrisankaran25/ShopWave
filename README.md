@@ -110,7 +110,7 @@ ecommerce/
 ## Security Notes
 
 - Passwords are SHA-256 hashed (upgrade to bcrypt in production)
-<<<<<<< HEAD
+
 - Sessions use a default secret (`shopwave-dev-secret`) — set the `SESSION_SECRET` env var in production
 - Session cookies are not marked `secure` by default — enable this and use HTTPS in production
 

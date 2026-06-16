@@ -1,7 +1,7 @@
-// ============================================================
+
 // server.js  – Full E-Commerce Backend (Express + sql.js)
 // Run: npm install && node server.js
-// ============================================================
+
 
 const express  = require('express');
 const session  = require('express-session');
