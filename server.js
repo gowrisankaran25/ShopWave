@@ -14,7 +14,8 @@ const initSqlJs = require('sql.js');
 async function startServer() {
 
 const SQL = await initSqlJs();
-const DB_PATH = path.join(__dirname, 'ecommerce.db');
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'ecommerce.db');
+fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
 // Load existing DB from disk or create fresh
 let db;
@@ -355,7 +356,9 @@ app.post('/api/orders/:id/cancel', requireAuth, (req, res) => {
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`\n🛍  ShopWave running → http://localhost:${PORT}\n`));
+app.listen(PORT, '0.0.0.0', () =>
+  console.log(`\n🛍  ShopWave running on port ${PORT}\n`)
+);
 
 } // end startServer
 

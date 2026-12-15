@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: shopwave
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/products
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /data/ecommerce.db
+    disk:
+      name: shopwave-data
+      mountPath: /data
+      sizeGB: 1
